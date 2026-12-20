@@ -1,19 +1,10 @@
 /* ==========================================================================
    MINAMOTO — Data & AI Advisory
-   Client Interactions
+   Interactive Prompt Showcase & Form Handling
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Header elevation on scroll
-  const header = document.getElementById("site-header");
-  const updateHeader = () => {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 12);
-  };
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
-  // 2. Mobile menu drawer
+  // 1. Mobile navigation drawer
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("nav-mobile");
   if (menuToggle && mobileNav) {
@@ -29,34 +20,61 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Subtle editorial scroll reveal
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealItems.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
-    );
-    revealItems.forEach((el) => observer.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
+  // 2. Interactive Frosted Glass AI Prompt Card (Figma Signature Cell)
+  const prompts = {
+    mmm: {
+      html: "広告や販促費のうち、本当に純増売上につながっている施策を見極めたい。<strong>どの分析・MMMから始めるべき？</strong>",
+      topic: "高度データ分析・統計モデリング（MMM・因果推論等）",
+      prefill: "広告・販促の効果検証（MMM・インクリメンタリティ分析）について相談したいです。",
+    },
+    bi: {
+      html: "拠点や店舗ごとの売上・在庫データを統合し、需要予測と利益率を高めたい。<strong>まずどの基盤から整えるべき？</strong>",
+      topic: "データ基盤整備・BI可視化",
+      prefill: "データ統合・BI可視化・需要予測の進め方について相談したいです。",
+    },
+    ai: {
+      html: "社内マニュアル検索や問い合わせ対応を生成AIで自動化し、現場工数を減らしたい。<strong>安全な導入ステップは？</strong>",
+      topic: "AI導入・業務ワークフロー支援",
+      prefill: "生成AIの業務導入（RAG・ワークフロー自動化）について相談したいです。",
+    },
+  };
+
+  let activePromptKey = "mmm";
+  const glassTabs = document.querySelectorAll("[data-prompt-key]");
+  const glassText = document.getElementById("glass-prompt-text");
+  const glassCta = document.getElementById("glass-prompt-cta");
+  const topicEl = document.getElementById("contact-topic");
+  const messageEl = document.getElementById("contact-message");
+
+  glassTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-prompt-key");
+      if (!key || !prompts[key]) return;
+      activePromptKey = key;
+      glassTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+      if (glassText) glassText.innerHTML = prompts[key].html;
+    });
+  });
+
+  if (glassCta) {
+    glassCta.addEventListener("click", () => {
+      const current = prompts[activePromptKey];
+      if (current && topicEl) topicEl.value = current.topic;
+      if (current && messageEl && !messageEl.value.trim()) {
+        messageEl.value = current.prefill;
+      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      messageEl?.focus();
+    });
   }
 
-  // 4. Confidential Briefing / Contact form handler (hidden-email Web3Forms / Formspree ready)
+  // 3. Contact form handler (hidden-email Web3Forms / Formspree ready)
   const FORM_ENDPOINT = "";
   const WEB3FORMS_ACCESS_KEY = "";
 
   const contactForm = document.getElementById("contact-form");
   const feedbackEl = document.getElementById("form-feedback");
   const submitBtn = document.getElementById("contact-submit");
-  const topicEl = document.getElementById("contact-topic");
-  const messageEl = document.getElementById("contact-message");
 
   if (contactForm && feedbackEl) {
     contactForm.addEventListener("submit", async (e) => {
@@ -65,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const companyVal = document.getElementById("contact-company")?.value.trim() || "";
       const roleVal = document.getElementById("contact-role")?.value.trim() || "";
       const emailVal = document.getElementById("contact-email")?.value.trim() || "";
-      const topicVal = topicEl?.value || "個別ブリーフィングのご依頼";
+      const topicVal = topicEl?.value || "無料相談";
       const messageVal = messageEl?.value.trim() || "";
 
       if (FORM_ENDPOINT || WEB3FORMS_ACCESS_KEY) {
@@ -79,13 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
           message: messageVal,
           subject: `【MINAMOTO Inquiry】${topicVal}（${companyVal ? companyVal + " " : ""}${nameVal}様）`,
         };
-        if (WEB3FORMS_ACCESS_KEY) {
-          payload.access_key = WEB3FORMS_ACCESS_KEY;
-        }
+        if (WEB3FORMS_ACCESS_KEY) payload.access_key = WEB3FORMS_ACCESS_KEY;
 
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = "送信中...";
+          submitBtn.textContent = "SENDING...";
         }
 
         try {
@@ -97,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!res.ok) throw new Error("Request failed");
           feedbackEl.innerHTML = `
             <strong>${escapeHtml(nameVal)}様${companyVal ? `（${escapeHtml(companyVal)}）` : ""}、お問い合わせありがとうございます。</strong><br>
-            「${escapeHtml(topicVal)}」について承りました。プリンシパルより1営業日以内にご連絡いたします。
+            「${escapeHtml(topicVal)}」について承りました。通常1営業日以内にご返信いたします。
           `;
           feedbackEl.classList.add("is-visible");
           contactForm.reset();
@@ -108,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = "お問い合わせを送信する";
+            submitBtn.textContent = "お問い合わせを送信する →";
           }
         }
         return;

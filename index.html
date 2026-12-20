@@ -6,7 +6,7 @@
   <title>MINAMOTO | Data &amp; AI Advisory — 熊本・九州のデータ分析・AI導入支援</title>
   <meta
     name="description"
-    content="グローバルなリサーチ・大規模プラットフォーム・テクノロジー企業で培ったデータ分析（MMM・因果推論・データ基盤）とAI導入の実務知見を、熊本・九州の企業様へ適正価格でお届けする「MINAMOTO」。"
+    content="リサーチ・広告・大規模フィンテック・グローバルテックの4領域で12年の実務経験を持つ代表が、MMM・因果推論などの高度データ分析から現場定着するAI実装まで熊本・九州へ直接届けるアドバイザリー「MINAMOTO」。"
   />
   <meta property="og:title" content="MINAMOTO | Data &amp; AI Advisory" />
   <meta
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -27,498 +27,493 @@
   <a href="#main" class="skip-link">メインコンテンツへ移動</a>
 
   <!-- Header -->
-  <header id="site-header" class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="MINAMOTO ホーム">
-        <svg class="brand-mark" viewBox="0 0 80 64" fill="none" aria-hidden="true">
-          <path d="M 10 52 L 21.2 29.2 C 23 25.6, 26.8 24.8, 29.6 26.8 L 19.2 52 Z" fill="#FFFFFF"/>
-          <path d="M 23.2 22.4 C 25.4 15.2, 28.6 12, 32.4 12 C 36.2 12, 38.4 15.6, 41.2 22.2 L 45.4 32 C 47.4 36.4, 50.2 37.8, 53.8 36.6 C 51.6 42.4, 47.2 45.2, 42.6 44 C 39.2 43.1, 36.8 39.6, 34.4 33.8 L 31.4 26.6 C 29.6 22.4, 26.6 21, 23.2 22.4 Z" fill="#FFFFFF"/>
-          <path d="M 42.8 24.8 L 48.2 14.8 C 49.8 11.8, 54.4 11.8, 56.2 15.2 L 70 52 L 60.4 52 L 51.8 27.6 L 47.2 35.8 Z" fill="#FFFFFF"/>
-          <path d="M 31.2 31.4 L 35.6 41.2 C 38.2 46.8, 42.4 49, 48.4 48 C 45.8 52.4, 40.4 53.8, 35.6 51.2 C 32.2 49.4, 29.8 45.4, 27.4 39.2 Z" fill="#38BDF8"/>
-        </svg>
-        <span class="brand-text">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="MINAMOTO ホーム">
+          <img src="assets/logo.svg" alt="MINAMOTO ロゴ" class="brand-mark" width="30" height="24" />
           <span class="brand-name">MINAMOTO</span>
-          <span class="brand-sub">Data &amp; AI Advisory</span>
-        </span>
-      </a>
+        </a>
+        <nav class="nav-desktop" aria-label="メインナビゲーション">
+          <a href="#capabilities" class="nav-link">Capabilities</a>
+          <a href="#track-record" class="nav-link">Background</a>
+          <a href="#engagement" class="nav-link">Engagement</a>
+          <a href="#overview" class="nav-link">Overview</a>
+        </nav>
+      </div>
 
-      <nav class="nav-desktop" aria-label="メインナビゲーション">
-        <a href="#approach" class="nav-link">考え方</a>
-        <a href="#capabilities" class="nav-link">事業内容</a>
-        <a href="profile.html" class="nav-link">代表プロフィール</a>
-        <a href="#model" class="nav-link">ご支援のかたち</a>
-        <a href="#overview" class="nav-link">概要</a>
-        <a href="#contact" class="btn btn-accent btn-sm">お問い合わせ</a>
-      </nav>
+      <div class="header-right">
+        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="#contact" class="btn-wire btn-wire-sm">Contact &rarr;</a>
+      </div>
 
-      <button
-        id="menu-toggle"
-        class="menu-toggle"
-        type="button"
-        aria-label="メニューを開く"
-        aria-expanded="false"
-        aria-controls="nav-mobile"
-      >
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-mobile">
         <span></span>
       </button>
     </div>
 
     <nav id="nav-mobile" class="nav-mobile" aria-label="モバイルナビゲーション">
       <ul class="nav-mobile-list">
-        <li><a href="#approach">考え方</a></li>
-        <li><a href="#capabilities">事業内容</a></li>
-        <li><a href="profile.html">代表プロフィール</a></li>
-        <li><a href="#model">ご支援のかたち</a></li>
-        <li><a href="#overview">概要</a></li>
+        <li><a href="#capabilities">事業内容（Capabilities）</a></li>
+        <li><a href="#track-record">経歴概要（Background）</a></li>
+        <li><a href="profile.html">代表プロフィール（Profile）</a></li>
+        <li><a href="#engagement">ご支援のかたち（Engagement）</a></li>
+        <li><a href="#overview">概要・お問い合わせ</a></li>
       </ul>
-      <div class="nav-mobile-cta">
-        <a href="#contact" class="btn btn-accent" style="width: 100%;">まずは相談してみる</a>
-      </div>
     </nav>
   </header>
 
-  <main id="main">
-    <!-- Hero — Same Sleek Institutional Navy Design, Grounded Approachable Copy -->
-    <section id="top" class="hero">
-      <div class="hero-bg-media" aria-hidden="true">
-        <img src="assets/hero-water.jpg" alt="" class="hero-bg-img" width="1400" height="900" />
-        <div class="hero-bg-scrim"></div>
-      </div>
+  <main id="main" class="shell">
+    <!-- HERO: Exact Figma Exposed 2-Column Bento Wireframe -->
+    <section id="top" class="hero-bento">
+      <!-- LEFT COLUMN (56%) -->
+      <div class="hero-left">
+        <!-- Top Split Visual Row -->
+        <div class="hero-visual-row">
+          <!-- Sub-cell A: Services Slash List + Orbital Accent -->
+          <div class="hero-services-cell">
+            <img src="assets/hero-water.jpg" alt="" class="hero-services-bg" aria-hidden="true" />
+            <div class="hero-services-scrim" aria-hidden="true"></div>
+            <svg class="hero-orbital" viewBox="0 0 360 320" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M -20 295 Q 190 250 375 38" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            </svg>
 
-      <div class="container hero-inner">
-        <div class="hero-eyebrow-wrap">
-          <span class="hero-rule"></span>
-          <p class="hero-eyebrow">MINAMOTO — Data &amp; AI Advisory | Kumamoto &amp; Kyushu</p>
+            <ul class="slash-list">
+              <li><span class="slash-prefix">//</span>Data Science &amp; BI</li>
+              <li><span class="slash-prefix">//</span>MMM &amp; Causal Inference</li>
+              <li><span class="slash-prefix">//</span>AI Implementation</li>
+            </ul>
+
+            <div class="hero-cell-foot">
+              <span class="region-tag">Kumamoto · Kyushu · Japan</span>
+            </div>
+          </div>
+
+          <!-- Sub-cell B: 3D Crystal Prism & Glowing Water Ripple Rings -->
+          <div class="hero-prism-cell">
+            <img
+              src="assets/prism-3d.jpg"
+              alt="発光する水紋リングの上に浮かぶクリスタルプリズムの3Dビジュアル"
+              class="hero-prism-img"
+              width="900"
+              height="600"
+            />
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          確かなデータ分析とAI実装を、<br />
-          熊本・九州の現場へ。
-        </h1>
+        <!-- Bottom-Left Main Headline & CTA Cell -->
+        <div class="hero-copy-cell">
+          <h1 class="hero-display-title">
+            DATA &amp; AI ADVISORY<br />
+            FOR REAL IMPACT
+          </h1>
+          <p class="hero-jp-title">確かなデータ分析とAI実装を、熊本・九州の現場へ。</p>
+          <p class="hero-sub">
+            リサーチ・広告・大規模フィンテック・グローバルテックの4領域で12年間の実務経験を積んだ代表が直接伴走。
+            MMM・因果推論などの高度なデータ分析から、現場で定着する生成AI実装まで、大手クオリティの支援を無理のないご予算感でお届けします。
+          </p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn-wire" id="hero-cta-primary">Start Now &rarr;</a>
+            <a href="profile.html" class="nav-link" style="color: rgba(255,255,255,0.84);">代表プロフィールを見る &rarr;</a>
+          </div>
+        </div>
+      </div>
 
-        <p class="hero-desc">
-          リサーチ・広告・大規模フィンテック・グローバルテックの4領域で12年間の実務経験を積んだ代表が、熊本・九州の企業様へデータ分析とAI実装を直接お届けするアドバイザリーです。
-          データ基盤の整備やMMM・因果推論などの高度な分析から、現場で定着するAI導入まで、大手クオリティの支援を無理のないご予算感で伴走します。
+      <!-- RIGHT COLUMN (44%) -->
+      <div class="hero-right">
+        <!-- Row 1: 4-Column Honest Metric Bar -->
+        <div class="kpi-strip tabular">
+          <div class="kpi-cell">
+            <span class="kpi-num">12+</span>
+            <span class="kpi-label">年の分析・実務歴</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-num">04</span>
+            <span class="kpi-label">横断した業界領域</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-num">06</span>
+            <span class="kpi-label">国内外の対応市場</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-num">100%</span>
+            <span class="kpi-label">代表による直接伴走</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Founder Summary Strip (No Photos, Geometric Domain Chips) -->
+        <div class="founder-strip">
+          <p class="founder-strip-text">
+            支援会社と事業会社、両方の現場で分析実務とマネジメントを歴任した代表が、課題整理から実装まで一貫して担当します。
+          </p>
+          <a href="profile.html" class="founder-strip-right" aria-label="代表プロフィールページへ">
+            <span class="nav-link" style="color: #fff;">PROFILE</span>
+            <span class="domain-discs" aria-hidden="true">
+              <span class="domain-disc disc-1">01</span>
+              <span class="domain-disc disc-2">02</span>
+              <span class="domain-disc disc-3">03</span>
+              <span class="domain-disc disc-4">04</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Row 3: Interactive Frosted Glass AI Card over Luminous Waveform -->
+        <div class="wave-stage">
+          <img src="assets/wave-mesh.jpg" alt="" class="wave-stage-bg" aria-hidden="true" />
+          <div class="wave-stage-scrim" aria-hidden="true"></div>
+
+          <div class="glass-ai-card">
+            <div class="glass-tabs" role="tablist" aria-label="ご相談テーマサンプル">
+              <button type="button" class="glass-tab is-active" data-prompt-key="mmm">MMM・効果検証</button>
+              <button type="button" class="glass-tab" data-prompt-key="bi">BI・予測</button>
+              <button type="button" class="glass-tab" data-prompt-key="ai">AI自動化</button>
+            </div>
+
+            <p id="glass-prompt-text" class="glass-prompt">
+              広告や販促費のうち、本当に純増売上につながっている施策を見極めたい。<strong>どの分析・MMMから始めるべき？</strong>
+            </p>
+
+            <svg class="glass-wave-line" viewBox="0 0 240 28" fill="none" aria-hidden="true">
+              <path d="M 0 14 C 35 14, 52 3, 76 14 C 100 25, 118 2, 144 14 C 170 26, 195 7, 240 14" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.85"/>
+              <path d="M 0 14 C 45 20, 70 8, 120 14 C 170 20, 200 10, 240 14" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.45"/>
+            </svg>
+
+            <div class="glass-action-row">
+              <span class="glass-hint">このテーマで相談する</span>
+              <button type="button" id="glass-prompt-cta" class="circle-btn" aria-label="選択中のテーマで問い合わせフォームへ移動">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Bottom CTA Strip (Wireframe Globe + White Circle ↗) -->
+        <div class="action-strip">
+          <div>
+            <div class="action-strip-title">START WITH MINAMOTO</div>
+            <div class="action-strip-sub">まずは30分・無料相談からお気軽に</div>
+          </div>
+
+          <a href="#contact" class="globe-action" aria-label="お問い合わせフォームへ進む">
+            <svg class="globe-svg" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" stroke-width="1.1" aria-hidden="true">
+              <circle cx="32" cy="32" r="26"/>
+              <ellipse cx="32" cy="32" rx="12" ry="26"/>
+              <path d="M8 22h48M8 42h48M6 32h52"/>
+            </svg>
+            <span class="circle-btn circle-btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giant Muted Architectural Watermark Band -->
+    <div class="watermark-band" aria-hidden="true">
+      <p class="watermark-text">INNOVATE WITH DATA &amp; AI</p>
+    </div>
+
+    <!-- 01. Capabilities -->
+    <section id="capabilities">
+      <div class="band-header">
+        <div>
+          <p class="band-kicker">// 01 CAPABILITIES</p>
+          <h2 class="band-title">事業内容 — 分析の厳密さと、現場への実装力を両立。</h2>
+        </div>
+        <p class="band-lead">
+          「分析して終わり」「ツールを入れて終わり」にせず、熊本・九州の現場で実際に意思決定と業務効率化に使える仕組みまで伴走します。
+        </p>
+      </div>
+
+      <div class="bento-3">
+        <article class="bento-cell">
+          <div class="cell-top">
+            <span class="cell-index">01</span>
+            <span class="cell-en">Data Science &amp; Modeling</span>
+          </div>
+          <h3 class="cell-title">高度データ分析・統計モデリング</h3>
+          <p class="cell-desc">
+            「どの施策がどれだけ純増売上や利益を生んだか」を丁寧に検証。MMMや因果推論、リテール・需要予測など高度なモデリングに対応します。
+          </p>
+          <ul class="cell-list">
+            <li>MMM（マーケティング・ミックス・モデリング）</li>
+            <li>因果推論・インクリメンタリティ（純増効果）検証</li>
+            <li>小売・セールス分析、需要予測・LTV／解約予測</li>
+            <li>予算配分・施策優先度シミュレーション設計</li>
+          </ul>
+          <div class="tag-row">
+            <span class="wire-tag">MMM</span>
+            <span class="wire-tag">Causal Inference</span>
+            <span class="wire-tag">Incrementality</span>
+            <span class="wire-tag">Python / SQL</span>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div class="cell-top">
+            <span class="cell-index">02</span>
+            <span class="cell-en">Data Architecture &amp; BI</span>
+          </div>
+          <h3 class="cell-title">データ基盤整備・可視化・内製化</h3>
+          <p class="cell-desc">
+            各システムやExcelに散らばった売上・顧客・Webデータを整理し、経営陣も現場も迷わず数字を追える軽量なデータ環境を整備します。
+          </p>
+          <ul class="cell-list">
+            <li>事業に合わせたKPIツリー整理・指標設計</li>
+            <li>クラウドデータ基盤（BigQuery等）の軽量構築</li>
+            <li>日々の確認がラクになるBIダッシュボード自動化</li>
+            <li>SQL・分析スキルの社内勉強会・自走化支援</li>
+          </ul>
+          <div class="tag-row">
+            <span class="wire-tag">BigQuery / DWH</span>
+            <span class="wire-tag">BI Automation</span>
+            <span class="wire-tag">KPI Design</span>
+            <span class="wire-tag">Enablement</span>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div class="cell-top">
+            <span class="cell-index">03</span>
+            <span class="cell-en">AI Implementation</span>
+          </div>
+          <h3 class="cell-title">AI導入・業務ワークフロー支援</h3>
+          <p class="cell-desc">
+            セキュリティと費用対効果を見極めながら、社内マニュアル検索や定型業務の自動化など、現場の工数を確実に減らすAIを実装します。
+          </p>
+          <ul class="cell-list">
+            <li>業務棚卸し・AI導入ロードマップ・利用指針策定</li>
+            <li>社内ナレッジ検索（RAG）・問い合わせ対応自動化</li>
+            <li>既存ツールやデータ基盤と連携したAIエージェント</li>
+            <li>経営層・現場担当者向けの実践ハンズオン研修</li>
+          </ul>
+          <div class="tag-row">
+            <span class="wire-tag">Generative AI</span>
+            <span class="wire-tag">Enterprise RAG</span>
+            <span class="wire-tag">AI Agents</span>
+            <span class="wire-tag">Workflows</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Background & Link to Dedicated Anonymous Profile Page -->
+    <section id="track-record">
+      <div class="band-header">
+        <div>
+          <p class="band-kicker">// 02 FOUNDER BACKGROUND</p>
+          <h2 class="band-title">12年・4領域・国内外6市場の実務経歴。</h2>
+        </div>
+        <a href="profile.html" class="btn-wire">代表プロフィール詳細を見る &rarr;</a>
+      </div>
+
+      <div class="bento-4">
+        <article class="bento-cell">
+          <span class="stage-tag">STAGE 01</span>
+          <h3 class="stage-title">世界最大級のマーケティングリサーチファーム</h3>
+          <p class="stage-desc">
+            アナリティクスコンサルタントからキャリアを開始し、国内外でセールス／マーケティング効果検証のマネージャーを歴任。
+          </p>
+        </article>
+
+        <article class="bento-cell">
+          <span class="stage-tag">STAGE 02</span>
+          <h3 class="stage-title">外資系デジタルエージェンシー・リテール部門</h3>
+          <p class="stage-desc">
+            外資系広告・デジタルエージェンシーでの分析実務、およびグローバルなリテールインテリジェンス部門のシニアマネージャーを経験。
+          </p>
+        </article>
+
+        <article class="bento-cell">
+          <span class="stage-tag">STAGE 03</span>
+          <h3 class="stage-title">国内最大級のフィンテック・デジタルプラットフォーム</h3>
+          <p class="stage-desc">
+            数千万人規模の顧客・トランザクションデータが動く事業会社にて、コミュニケーション分析マネージャー・戦略企画を担当。
+          </p>
+        </article>
+
+        <article class="bento-cell">
+          <span class="stage-tag">STAGE 04 — PRESENT</span>
+          <h3 class="stage-title">世界最高峰のグローバル・テクノロジー企業（現役）</h3>
+          <p class="stage-desc">
+            現在は効果計測・インクリメンタリティ実装の専門職に従事（※社名非公開）。最新知見を九州の現場へ還元。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. Engagement Formats -->
+    <section id="engagement">
+      <div class="band-header">
+        <div>
+          <p class="band-kicker">// 03 ENGAGEMENT</p>
+          <h2 class="band-title">ご支援のかたち — 大手クオリティを、直接伴走で。</h2>
+        </div>
+        <p class="band-lead">
+          多層な管理体制や大きな間接費を持たない代表直結モデルのため、品質を保ちながら中堅・地域企業様でも無理なく取り組める価格帯を実現しています。
+        </p>
+      </div>
+
+      <div class="bento-3">
+        <article class="bento-cell">
+          <div class="cell-top">
+            <span class="cell-index">01</span>
+            <span class="cell-en">2〜4 Weeks</span>
+          </div>
+          <h3 class="cell-title">現状診断・ロードマップ整理</h3>
+          <p class="cell-desc">
+            保有データ・計測環境・業務フローを確認し、優先順位と投資対効果の高い進め方を整理します。社内向けAI・分析勉強会にも対応。
+          </p>
+          <div class="tag-row">
+            <span class="wire-tag">Spot Diagnosis</span>
+            <span class="wire-tag">AI Workshop</span>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div class="cell-top">
+            <span class="cell-index">02</span>
+            <span class="cell-en">Monthly</span>
+          </div>
+          <h3 class="cell-title">月次伴走アドバイザリー</h3>
+          <p class="cell-desc">
+            社外のデータ＆AIパートナーとして継続参画。定例での意思決定支援、モデル・BI・AIツールの改善、社内メンバー育成を柔軟にサポート。
+          </p>
+          <div class="tag-row">
+            <span class="wire-tag">Principal Retainer</span>
+            <span class="wire-tag">Team Support</span>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div class="cell-top">
+            <span class="cell-index">03</span>
+            <span class="cell-en">1〜3 Months</span>
+          </div>
+          <h3 class="cell-title">モデル構築・AI実装プロジェクト</h3>
+          <p class="cell-desc">
+            MMMや需要予測モデルの構築、データ基盤立ち上げ、RAG・業務自動化ワークフロー開発までを短期集中でデリバリーします。
+          </p>
+          <div class="tag-row">
+            <span class="wire-tag">MMM / Modeling</span>
+            <span class="wire-tag">AI System Build</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="note-bar">
+        <span><strong>ご予算・お見積り：</strong>スコープと期間に応じて柔軟に設計します。大手ファームと比べて大幅に手頃な価格帯でのご提案が可能です。</span>
+        <a href="#contact" class="btn-wire btn-wire-sm">お見積り相談 &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 04. Overview & Confidential Contact Split -->
+    <section id="overview" class="bento-2">
+      <div class="bento-2-left">
+        <p class="band-kicker">// 04 OVERVIEW</p>
+        <h2 class="band-title" style="margin-bottom: 14px;">概要・対応エリア</h2>
+        <p class="band-lead">
+          熊本県を拠点に、福岡・鹿児島・大分・宮崎・長崎・佐賀の九州全域での対面お打ち合わせ、およびオンラインでの全国対応を行っています。
         </p>
 
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-accent" id="hero-cta-primary">まずは相談してみる</a>
-          <a href="profile.html" class="link-arrow" id="hero-cta-secondary">代表プロフィールを見る &rarr;</a>
-        </div>
-
-        <!-- Grounded 3-Point Background Bar -->
-        <div class="pedigree-strip">
-          <div class="pedigree-item">
-            <p class="pedigree-label">01 / 12 YEARS · 4 DOMAINS</p>
-            <p class="pedigree-title">リサーチ・広告・フィンテック・テックを横断</p>
-            <p class="pedigree-sub">支援会社と事業会社、両方の現場で分析実務とマネジメントを歴任</p>
+        <dl class="overview-dl">
+          <div class="overview-row">
+            <dt>BRAND</dt>
+            <dd>MINAMOTO（Data &amp; AI Advisory）</dd>
           </div>
-          <div class="pedigree-item">
-            <p class="pedigree-label">02 / GLOBAL EXPERIENCE</p>
-            <p class="pedigree-title">アジア・欧州・オセアニアなど計6市場の実績</p>
-            <p class="pedigree-sub">国内外の多様なビジネス環境で培った国際標準の計測・分析手法</p>
+          <div class="overview-row">
+            <dt>SERVICES</dt>
+            <dd>データ分析・統計モデリング（MMM・因果推論・需要予測・リテール分析）／ データ基盤・BI構築 ／ AI導入・業務自動化</dd>
           </div>
-          <div class="pedigree-item">
-            <p class="pedigree-label">03 / GLOBAL TECH · PRESENT</p>
-            <p class="pedigree-title">世界有数のグローバル・テック企業（現役）</p>
-            <p class="pedigree-sub">効果検証・インクリメンタリティ・MMMおよび最新AIの実務に従事</p>
+          <div class="overview-row">
+            <dt>PROFILE</dt>
+            <dd><a href="profile.html" style="color: var(--cyan);">代表プロフィール（経歴・専門性）を見る &rarr;</a></dd>
           </div>
-        </div>
+          <div class="overview-row">
+            <dt>AREA</dt>
+            <dd>熊本県拠点（九州全域対面・全国オンライン対応）</dd>
+          </div>
+          <div class="overview-row">
+            <dt>COMPLIANCE</dt>
+            <dd>秘密保持契約（NDA）締結および利益相反の事前確認を徹底したうえでお引き受けします。</dd>
+          </div>
+        </dl>
       </div>
-    </section>
 
-    <!-- 01. Approach -->
-    <section id="approach" class="section">
-      <div class="container">
-        <div class="perspective-grid">
-          <div class="reveal">
-            <p class="kicker">Our Approach</p>
-            <h2 class="perspective-quote">
-              「分析して終わり」にしない。<br />
-              現場で使える仕組みまで、一緒に作る。
-            </h2>
-          </div>
+      <div id="contact" class="bento-2-right">
+        <p class="band-kicker">// CONTACT</p>
+        <h2 class="band-title" style="margin-bottom: 10px;">まずは気軽に、課題の整理から。</h2>
+        <p class="band-lead" style="margin-bottom: 26px;">
+          初回のご相談・壁打ち（30〜60分）は無料です。具体的な要件が固まっていない段階でもお気軽にご連絡ください。
+        </p>
 
-          <div class="perspective-body reveal">
-            <p>
-              データ活用やAI導入に取り組んでみたものの、「ダッシュボードを作っただけで見られていない」「施策の本当の投資対効果が分からない」「生成AIを試したが業務に定着しない」といったご相談をよくいただきます。
-            </p>
-            <p>
-              MINAMOTOでは、難しい専門用語や分厚い提案書ではなく、御社の事業や現場の流れを丁寧に理解したうえで、必要な分析モデルやAIワークフローを小さく立ち上げ、実際に使われ続ける状態まで伴走することを大切にしています。
-            </p>
-
-            <div class="perspective-metrics">
-              <div>
-                <p class="p-metric-label">Clear Evidence</p>
-                <p class="p-metric-text">勘や経験則だけでなく、データと因果関係に基づいた納得感のある意思決定</p>
-              </div>
-              <div>
-                <p class="p-metric-label">Hands-On Delivery</p>
-                <p class="p-metric-text">アドバイスだけで終わらせず、動くモデル・BI・AIツールを現場へ定着</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02. Capabilities -->
-    <section id="capabilities" class="section section-stone">
-      <div class="container">
-        <div class="practices-head reveal">
-          <p class="kicker">Capabilities</p>
-          <h2 class="section-title">事業内容</h2>
-          <p class="section-lead">
-            基礎的なデータ整備から、MMM・因果推論などの高度な統計モデリング、生成AIの業務導入まで。課題のフェーズに合わせて柔軟にご支援します。
-          </p>
-        </div>
-
-        <div class="practice-list">
-          <!-- Practice 01 -->
-          <article class="practice-row reveal" id="practice-modeling">
-            <div class="practice-index">01</div>
-            <div>
-              <p class="practice-en">Data Science &amp; Modeling</p>
-              <h3 class="practice-title">高度データ分析・<br />統計モデリング</h3>
-            </div>
-            <div>
-              <p class="practice-desc">
-                「どの施策がどれだけ売上や利益に貢献したのか」をデータから丁寧に解き明かします。一般的な集計にとどまらず、MMMや因果推論・予測モデルなど高度な分析手法まで対応可能です。
-              </p>
-              <ul class="practice-items">
-                <li>MMM（マーケティング・ミックス・モデリング）設計・構築</li>
-                <li>因果推論・インクリメンタリティ（純増効果）の検証</li>
-                <li>需要予測・価格弾力性・LTV／解約予測モデリング</li>
-                <li>予算配分・施策優先度のシミュレーション設計</li>
-              </ul>
-              <div class="practice-tags">
-                <span class="practice-tag">MMM</span>
-                <span class="practice-tag">Causal Inference</span>
-                <span class="practice-tag">Incrementality</span>
-                <span class="practice-tag">Forecasting</span>
-                <span class="practice-tag">Python / SQL</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Practice 02 -->
-          <article class="practice-row reveal" id="practice-data">
-            <div class="practice-index">02</div>
-            <div>
-              <p class="practice-en">Data Architecture &amp; BI</p>
-              <h3 class="practice-title">データ基盤整備・<br />可視化・内製化支援</h3>
-            </div>
-            <div>
-              <p class="practice-desc">
-                Excelや各システムに散らばった売上・顧客・Webデータを整理し、経営陣も現場担当者も迷わず数字を追える環境を整えます。社内で運用を回せるようになるまでのサポートも行います。
-              </p>
-              <ul class="practice-items">
-                <li>事業に合わせたKPIツリー整理・指標設計</li>
-                <li>クラウドデータ基盤（BigQuery等）の軽量・低コスト構築</li>
-                <li>日々の確認がラクになるBIダッシュボード自動化</li>
-                <li>SQL・分析スキルの社内勉強会・自走化サポート</li>
-              </ul>
-              <div class="practice-tags">
-                <span class="practice-tag">BigQuery / DWH</span>
-                <span class="practice-tag">BI Automation</span>
-                <span class="practice-tag">KPI Design</span>
-                <span class="practice-tag">Team Enablement</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Practice 03 -->
-          <article class="practice-row reveal" id="practice-ai">
-            <div class="practice-index">03</div>
-            <div>
-              <p class="practice-en">AI Implementation</p>
-              <h3 class="practice-title">AI導入・<br />業務ワークフロー支援</h3>
-            </div>
-            <div>
-              <p class="practice-desc">
-                「話題だから導入する」のではなく、セキュリティと費用対効果を確認しながら、現場の作業時間を確実に減らせるAIの仕組みを設計・実装します。
-              </p>
-              <ul class="practice-items">
-                <li>業務棚卸し・AI導入ロードマップ・利用ガイドライン整備</li>
-                <li>社内ドキュメント検索（RAG）・問い合わせ対応の効率化</li>
-                <li>既存業務ツールやデータ基盤と連携した自動化ワークフロー</li>
-                <li>経営層・現場メンバー向けの実践ハンズオン研修</li>
-              </ul>
-              <div class="practice-tags">
-                <span class="practice-tag">Generative AI</span>
-                <span class="practice-tag">RAG</span>
-                <span class="practice-tag">AI Agents</span>
-                <span class="practice-tag">Workflow Automation</span>
-                <span class="practice-tag">Training</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. Founder Summary Band -> Links to Dedicated Profile Page -->
-    <section id="leadership" class="section section-navy">
-      <div class="container">
-        <div class="leadership-preview">
-          <div class="reveal">
-            <p class="kicker">Founder &amp; Principal</p>
-            <h2 class="section-title">
-              12年・4領域の実務経験を、<br />
-              そのまま九州の企業様へ。
-            </h2>
-            <p class="section-lead" style="margin-bottom: 30px;">
-              プライバシー配慮のため氏名・写真は非公開としております。国内外6市場でのリサーチ・広告・大規模プラットフォーム・グローバルテック企業での経歴や、得意とする分析手法・ご支援のスタンスについては、代表プロフィールページにまとめています。
-            </p>
-            <a href="profile.html" class="btn btn-light">代表プロフィール（経歴・専門性）を見る &rarr;</a>
-          </div>
-
-          <ul class="leadership-mini-list reveal">
-            <li>
-              <span class="leadership-mini-num">01</span>
-              <div>
-                <span class="leadership-mini-title">世界最大級のマーケティングリサーチファーム</span>
-                <span class="leadership-mini-sub">アナリティクスコンサルティング／セールス・マーケ効果検証マネージャー</span>
-              </div>
-            </li>
-            <li>
-              <span class="leadership-mini-num">02</span>
-              <div>
-                <span class="leadership-mini-title">外資系デジタルエージェンシー・リテールデータ部門</span>
-                <span class="leadership-mini-sub">データアナリティクス／リテールインテリジェンス シニアマネージャー</span>
-              </div>
-            </li>
-            <li>
-              <span class="leadership-mini-num">03</span>
-              <div>
-                <span class="leadership-mini-title">国内最大級のフィンテック・デジタルプラットフォーム</span>
-                <span class="leadership-mini-sub">コミュニケーション分析マネージャー／マーケティング戦略企画</span>
-              </div>
-            </li>
-            <li>
-              <span class="leadership-mini-num">04</span>
-              <div>
-                <span class="leadership-mini-title">世界最高峰のグローバル・テクノロジー企業（現役）</span>
-                <span class="leadership-mini-sub">効果計測・インクリメンタリティ実装・AI活用（※社名非公開）</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. Engagement Model -->
-    <section id="model" class="section">
-      <div class="container">
-        <div class="practices-head reveal">
-          <p class="kicker">Engagement</p>
-          <h2 class="section-title">大手クオリティを、続けやすい直接伴走のかたちで。</h2>
-          <p class="section-lead">
-            大規模なコンサルティングファームのように多層な管理体制や大きな間接費を持たないぶん、実務経験のある代表本人がヒアリングから分析・実装まで一貫して担当します。そのため、品質を落とさずに中堅・地域企業様でも取り組みやすいご予算感でご支援できます。
-          </p>
-        </div>
-
-        <div class="engagement-grid">
-          <article class="eng-card reveal">
-            <div class="eng-meta">
-              <span class="eng-num">01 / DIAGNOSTIC</span>
-              <span class="eng-term">2〜4 Weeks</span>
-            </div>
-            <h3 class="eng-name">現状診断・ロードマップ整理</h3>
-            <p class="eng-desc">
-              「まず何から手を付けるべきか整理したい」という段階に。保有データや業務フローを確認し、優先順位と進め方を分かりやすくまとめます。
-            </p>
-            <ul class="eng-list">
-              <li>現状データ・計測環境の整理と課題抽出</li>
-              <li>分析・AI導入の優先順位と期待効果の整理</li>
-              <li>社内向けの勉強会・ワークショップ実施も可</li>
-            </ul>
-          </article>
-
-          <article class="eng-card reveal">
-            <div class="eng-meta">
-              <span class="eng-num">02 / ADVISORY</span>
-              <span class="eng-term">Monthly</span>
-            </div>
-            <h3 class="eng-name">月次伴走アドバイザリー</h3>
-            <p class="eng-desc">
-              社外のデータ＆AI担当パートナーとして継続的に伴走。定例ミーティングでの意思決定支援から、分析・AI活用の小さな改善まで柔軟に対応します。
-            </p>
-            <ul class="eng-list">
-              <li>週次・隔週の定例相談と優先施策の実行支援</li>
-              <li>分析レポート・ダッシュボード・AIツールの改善</li>
-              <li>社内担当者様への質問対応・内製化サポート</li>
-            </ul>
-          </article>
-
-          <article class="eng-card reveal">
-            <div class="eng-meta">
-              <span class="eng-num">03 / BUILD</span>
-              <span class="eng-term">1〜3 Months</span>
-            </div>
-            <h3 class="eng-name">モデル構築・AI実装プロジェクト</h3>
-            <p class="eng-desc">
-              MMMや予測モデルの構築、データ基盤の立ち上げ、業務向けのAIワークフロー実装までを、明確なゴールとスケジュールで形にします。
-            </p>
-            <ul class="eng-list">
-              <li>要件整理〜設計〜実装〜運用ドキュメント作成</li>
-              <li>既存スプレッドシート・CRM・基幹データとの連携</li>
-              <li>納品後も社内で運用しやすいシンプルな設計</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="fee-note reveal">
-          <strong>ご予算・お見積りについて：</strong>
-          ご依頼の範囲や期間に合わせて柔軟にお見積りいたします。間接コストを抑えた直接伴走体制のため、大手コンサルファームと比べて大幅に手頃な価格帯でのご提案が可能です。まずはご予算感も含めてお気軽にご相談ください。
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. Overview -->
-    <section id="overview" class="section section-stone">
-      <div class="container">
-        <div class="overview-grid">
-          <div class="reveal">
-            <p class="kicker">Overview</p>
-            <h2 class="section-title">概要・対応エリア</h2>
-            <p class="section-lead">
-              熊本県を拠点に、福岡・鹿児島・大分・宮崎・長崎・佐賀の九州全域での対面お打ち合わせ、およびオンラインでの全国対応を行っています。
-            </p>
-          </div>
-
-          <dl class="firm-dl reveal">
-            <div class="firm-row">
-              <dt>屋号 / ブランド</dt>
-              <dd>MINAMOTO（Data &amp; AI Advisory）</dd>
-            </div>
-            <div class="firm-row">
-              <dt>事業内容</dt>
-              <dd>
-                データ分析・統計モデリング（MMM・因果推論・インクリメンタリティ・需要予測）／ データ基盤・BI構築 ／ AI導入・業務ワークフロー支援
-              </dd>
-            </div>
-            <div class="firm-row">
-              <dt>代表プロフィール</dt>
-              <dd><a href="profile.html" style="color: var(--blue-500); font-weight: 600;">経歴・専門性の詳細ページを見る &rarr;</a></dd>
-            </div>
-            <div class="firm-row">
-              <dt>拠点・対応エリア</dt>
-              <dd>熊本県（九州全域での対面訪問・全国オンライン対応）</dd>
-            </div>
-            <div class="firm-row">
-              <dt>守秘・コンプライアンス</dt>
-              <dd>秘密保持契約（NDA）締結および利益相反の事前確認を徹底したうえでお引き受けします。</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. Contact -->
-    <section id="contact" class="section section-navy">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="reveal">
-            <p class="kicker">Contact</p>
-            <h2 class="section-title">
-              まずは気軽に、<br />
-              課題の整理から。
-            </h2>
-            <p class="section-lead">
-              「自社データで何ができるか知りたい」「AI導入の現実的な進め方を相談したい」など、まだ具体的な要件が固まっていない段階でも歓迎です。無理な営業は一切いたしません。
-            </p>
-            <ul class="contact-assurances">
-              <li>初回のご相談・課題整理（30〜60分）は無料で承ります</li>
-              <li>秘密保持契約（NDA）締結のうえでのご相談にも対応しています</li>
-              <li>熊本・九州各地での対面お打ち合わせ／オンラインどちらも対応可能</li>
-            </ul>
-          </div>
-
-          <form id="contact-form" class="contact-form reveal">
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="contact-name">お名前<span class="req">REQUIRED</span></label>
-                <input id="contact-name" name="name" type="text" placeholder="山田 太郎" required />
-              </div>
-              <div class="form-field">
-                <label for="contact-company">貴社名・団体名</label>
-                <input id="contact-company" name="company" type="text" placeholder="〇〇株式会社" />
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="contact-role">ご役職・部署</label>
-                <input id="contact-role" name="role" type="text" placeholder="例：マーケティング担当 / 経営企画" />
-              </div>
-              <div class="form-field">
-                <label for="contact-email">メールアドレス<span class="req">REQUIRED</span></label>
-                <input id="contact-email" name="email" type="email" placeholder="name@company.co.jp" required />
-              </div>
-            </div>
-
+        <form id="contact-form">
+          <div class="form-grid">
             <div class="form-field">
-              <label for="contact-topic">ご相談テーマ</label>
-              <select id="contact-topic" name="topic">
-                <option value="高度データ分析・統計モデリング（MMM・因果推論等）">高度データ分析・統計モデリング（MMM・因果推論等）</option>
-                <option value="データ基盤整備・BI可視化">データ基盤整備・BI可視化</option>
-                <option value="AI導入・業務ワークフロー支援">AI導入・業務ワークフロー支援</option>
-                <option value="現状診断・月次伴走のご相談">現状診断・月次伴走のご相談</option>
-                <option value="その他・まずは壁打ち相談">その他・まずは壁打ち相談</option>
-              </select>
+              <label for="contact-name">お名前<span class="req">*</span></label>
+              <input id="contact-name" name="name" type="text" placeholder="山田 太郎" required />
             </div>
-
             <div class="form-field">
-              <label for="contact-message">ご相談内容<span class="req">REQUIRED</span></label>
-              <textarea
-                id="contact-message"
-                name="message"
-                placeholder="現在の課題や気になっていること、ご希望の時期感などをお気軽にご記入ください。"
-                required
-              ></textarea>
+              <label for="contact-company">貴社名・団体名</label>
+              <input id="contact-company" name="company" type="text" placeholder="〇〇株式会社" />
             </div>
+          </div>
 
-            <button type="submit" id="contact-submit" class="btn btn-light" style="width: 100%;">
-              お問い合わせを送信する
-            </button>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contact-role">ご役職・部署</label>
+              <input id="contact-role" name="role" type="text" placeholder="例：マーケティング担当 / 経営企画" />
+            </div>
+            <div class="form-field">
+              <label for="contact-email">メールアドレス<span class="req">*</span></label>
+              <input id="contact-email" name="email" type="email" placeholder="name@company.co.jp" required />
+            </div>
+          </div>
 
-            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
-          </form>
-        </div>
+          <div class="form-field">
+            <label for="contact-topic">ご相談テーマ</label>
+            <select id="contact-topic" name="topic">
+              <option value="高度データ分析・統計モデリング（MMM・因果推論等）">高度データ分析・統計モデリング（MMM・因果推論等）</option>
+              <option value="データ基盤整備・BI可視化">データ基盤整備・BI可視化</option>
+              <option value="AI導入・業務ワークフロー支援">AI導入・業務ワークフロー支援</option>
+              <option value="現状診断・月次伴走のご相談">現状診断・月次伴走のご相談</option>
+              <option value="その他・まずは壁打ち相談">その他・まずは壁打ち相談</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">ご相談内容<span class="req">*</span></label>
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="現在の課題や気になっていること、ご希望の時期感などをご記入ください。"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="contact-submit" class="btn-solid-white" style="width: 100%;">
+            お問い合わせを送信する &rarr;
+          </button>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <a href="#top" class="footer-brand">
-          <svg width="30" height="24" viewBox="0 0 80 64" fill="none" aria-hidden="true">
-            <path d="M 10 52 L 21.2 29.2 C 23 25.6, 26.8 24.8, 29.6 26.8 L 19.2 52 Z" fill="#FFFFFF"/>
-            <path d="M 23.2 22.4 C 25.4 15.2, 28.6 12, 32.4 12 C 36.2 12, 38.4 15.6, 41.2 22.2 L 45.4 32 C 47.4 36.4, 50.2 37.8, 53.8 36.6 C 51.6 42.4, 47.2 45.2, 42.6 44 C 39.2 43.1, 36.8 39.6, 34.4 33.8 L 31.4 26.6 C 29.6 22.4, 26.6 21, 23.2 22.4 Z" fill="#FFFFFF"/>
-            <path d="M 42.8 24.8 L 48.2 14.8 C 49.8 11.8, 54.4 11.8, 56.2 15.2 L 70 52 L 60.4 52 L 51.8 27.6 L 47.2 35.8 Z" fill="#FFFFFF"/>
-            <path d="M 31.2 31.4 L 35.6 41.2 C 38.2 46.8, 42.4 49, 48.4 48 C 45.8 52.4, 40.4 53.8, 35.6 51.2 C 32.2 49.4, 29.8 45.4, 27.4 39.2 Z" fill="#38BDF8"/>
-          </svg>
-          <span class="footer-brand-name">MINAMOTO</span>
-        </a>
-
-        <div class="footer-links">
-          <a href="#approach">考え方</a>
-          <a href="#capabilities">事業内容</a>
-          <a href="profile.html">代表プロフィール</a>
-          <a href="#model">ご支援のかたち</a>
-          <a href="#overview">概要</a>
-          <a href="#contact">お問い合わせ</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>MINAMOTO — DATA &amp; AI ADVISORY | KUMAMOTO &amp; KYUSHU</span>
-        <span>&copy; 2026 MINAMOTO. All rights reserved.</span>
-      </div>
+    <span>MINAMOTO — DATA &amp; AI ADVISORY | KUMAMOTO · KYUSHU</span>
+    <div class="footer-links">
+      <a href="#capabilities">CAPABILITIES</a>
+      <a href="profile.html">PROFILE</a>
+      <a href="#engagement">ENGAGEMENT</a>
+      <a href="#contact">CONTACT</a>
     </div>
+    <span>&copy; 2026 MINAMOTO</span>
   </footer>
 
   <script src="main.js"></script>
