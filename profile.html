@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>代表プロフィール | MINAMOTO — Data &amp; AI Advisory</title>
+  <title>代表プロフィール | MINAMOTO</title>
   <meta
     name="description"
-    content="MINAMOTO 代表（Founder &amp; Principal）の経歴・専門領域のご紹介。リサーチ・広告・フィンテック・グローバルテックの4領域で12年の実務経験と国内外6市場の実績をもとに、熊本・九州のデータ分析とAI導入を支援します。"
+    content="MINAMOTO 代表の経歴・専門領域。リサーチ・広告・フィンテック・グローバルテックの4領域で12年間の実務経験。"
   />
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -22,245 +22,126 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <a href="index.html" class="brand" aria-label="MINAMOTO ホーム">
-          <img src="assets/logo.svg" alt="MINAMOTO ロゴ" class="brand-mark" width="30" height="24" />
-          <span class="brand-name">MINAMOTO</span>
-        </a>
-        <nav class="nav-desktop" aria-label="メインナビゲーション">
-          <a href="index.html#capabilities" class="nav-link">Capabilities</a>
-          <a href="index.html#track-record" class="nav-link">Background</a>
-          <a href="index.html#engagement" class="nav-link">Engagement</a>
-          <a href="index.html#overview" class="nav-link">Overview</a>
-        </nav>
-      </div>
+      <a href="index.html" class="brand" aria-label="MINAMOTO ホーム">
+        <img src="assets/logo.svg" alt="" class="brand-mark" width="30" height="24" />
+        <span class="brand-name">MINAMOTO</span>
+      </a>
 
-      <div class="header-right">
-        <a href="profile.html" class="nav-link is-active" aria-current="page">Profile</a>
-        <a href="index.html#contact" class="btn-wire btn-wire-sm">Contact &rarr;</a>
-      </div>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <a href="index.html#services" class="nav-link">SERVICES</a>
+        <a href="index.html#pickup" class="nav-link">WHY US</a>
+        <a href="index.html#cases" class="nav-link">CASES</a>
+        <a href="profile.html" class="nav-link is-active" aria-current="page">PROFILE</a>
+        <a href="index.html#about" class="nav-link">ABOUT</a>
+      </nav>
 
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-mobile">
-        <span></span>
-      </button>
+      <button id="menu-open" class="menu-btn" type="button" aria-label="メニューを開く">MENU</button>
     </div>
-
-    <nav id="nav-mobile" class="nav-mobile" aria-label="モバイルナビゲーション">
-      <ul class="nav-mobile-list">
-        <li><a href="index.html">ホーム（Home）</a></li>
-        <li><a href="index.html#capabilities">事業内容（Capabilities）</a></li>
-        <li><a href="profile.html">代表プロフィール（Profile）</a></li>
-        <li><a href="index.html#engagement">ご支援のかたち（Engagement）</a></li>
-        <li><a href="index.html#contact">お問い合わせ（Contact）</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <main id="main" class="shell">
-    <!-- Profile Hero Cell -->
-    <section class="profile-hero-cell">
-      <p class="breadcrumb">
-        <a href="index.html">HOME</a>
-        <span>/</span>
-        <span>PROFILE</span>
-      </p>
-      <p class="band-kicker">// FOUNDER &amp; PRINCIPAL</p>
-      <h1 class="hero-display-title" style="font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin-bottom: 14px;">
-        FOUNDER PROFILE
-      </h1>
-      <p class="hero-jp-title" style="margin-bottom: 14px;">代表プロフィール（氏名・写真非公開）</p>
-      <p class="hero-sub" style="margin-bottom: 0; max-width: 720px;">
-        データ分析・効果検証の領域で12年間の実務経験を持ち、リサーチ・広告・フィンテック・グローバルテックの4つの現場を歩んできました。
-        プライバシーおよび現職への配慮からWebサイト上での氏名・顔写真・個別社名は非公開としておりますが、これまでの実務経歴と専門領域を事実ベースでご紹介します。
-      </p>
-    </section>
+  <nav id="nav-mobile" class="nav-mobile" aria-label="モバイルナビゲーション">
+    <div class="nav-mobile-top">
+      <span class="en" style="font-size: 1.2rem; font-weight: 700; letter-spacing: 0.14em;">MINAMOTO</span>
+      <button id="menu-close" class="nav-mobile-close" type="button">CLOSE</button>
+    </div>
+    <ul class="nav-mobile-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="index.html#services">SERVICES</a></li>
+      <li><a href="profile.html">PROFILE</a></li>
+      <li><a href="index.html#contact">CONTACT</a></li>
+    </ul>
+    <p class="en" style="font-size: 12px; color: #999; margin: 0;">Kumamoto · Kyushu — Data &amp; AI Advisory</p>
+  </nav>
 
-    <!-- 4-Column Honest Summary KPI Bar -->
-    <section class="kpi-strip tabular">
-      <div class="kpi-cell" style="padding: 26px 28px;">
-        <span class="kpi-num">12+</span>
-        <span class="kpi-label">年の分析・効果検証実務</span>
-      </div>
-      <div class="kpi-cell" style="padding: 26px 28px;">
-        <span class="kpi-num">04</span>
-        <span class="kpi-label">リサーチ / 広告 / フィンテック / テック</span>
-      </div>
-      <div class="kpi-cell" style="padding: 26px 28px;">
-        <span class="kpi-num">06</span>
-        <span class="kpi-label">アジア・欧州・オセアニア含む市場実績</span>
-      </div>
-      <div class="kpi-cell" style="padding: 26px 28px;">
-        <span class="kpi-num">NDA</span>
-        <span class="kpi-label">守秘義務・利益相反確認を徹底</span>
-      </div>
-    </section>
-
-    <!-- 4-Stage Career Timeline (Exposed Bento Rows) -->
-    <section>
-      <div class="band-header">
-        <div>
-          <p class="band-kicker">// CAREER BACKGROUND</p>
-          <h2 class="band-title">これまでの歩み</h2>
-        </div>
-        <p class="band-lead">
-          支援会社（リサーチ・広告）、事業会社（大規模フィンテック）、グローバル・テクノロジー企業のすべての立場を経験してきたため、経営・マーケティング・データ現場それぞれの視点をつないだご支援が可能です。
+  <main id="main">
+    <!-- Full-Bleed Solid Emerald Hero (Exact OH! Article Detail Page) -->
+    <section class="profile-color-hero">
+      <div class="profile-hero-inner">
+        <p class="profile-vertical-crumb" aria-hidden="true">TOP &gt; PROFILE</p>
+        <p class="sec-eyebrow" style="color: var(--ink);">FOUNDER &amp; PRINCIPAL</p>
+        <h1 class="sec-heading" style="color: var(--ink); margin-bottom: 18px;">代表プロフィール</h1>
+        <p style="font-size: 0.96rem; max-width: 540px; margin: 0; line-height: 1.9;">
+          氏名・顔写真・個別社名は非公開としております。12年・4領域・国内外6市場での実務経歴を簡潔にご紹介します。
         </p>
       </div>
-
-      <article class="timeline-bento-row">
-        <div><span class="cell-index">01</span></div>
-        <div>
-          <span class="cell-en" style="display: block; margin-bottom: 8px;">Global Market Research</span>
-          <h3 class="cell-title" style="margin: 0;">世界最大級の<br />マーケティングリサーチファーム</h3>
-        </div>
-        <div>
-          <p class="cell-desc">
-            アナリティクス・コンサルタントとしてキャリアを開始し、国内外での実務を通じてマーケティング効果検証（Marketing Effectiveness）およびセールス効果検証（Sales Effectiveness）のマネージャーを歴任。小売・消費財などのデータを用いた統計モデリングや投資配分の最適化を支援しました。
-          </p>
-          <div class="tag-row" style="border-top: none; padding-top: 0;">
-            <span class="wire-tag">アナリティクスコンサルティング</span>
-            <span class="wire-tag">セールス／マーケ効果検証</span>
-            <span class="wire-tag">海外市場マネジメント</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-bento-row">
-        <div><span class="cell-index">02</span></div>
-        <div>
-          <span class="cell-en" style="display: block; margin-bottom: 8px;">Global Agency &amp; Retail Intelligence</span>
-          <h3 class="cell-title" style="margin: 0;">外資系デジタルエージェンシー・<br />リテールインテリジェンス部門</h3>
-        </div>
-        <div>
-          <p class="cell-desc">
-            外資系大手デジタル・広告エージェンシーにてデータアナリティクス実務を担当したのち、グローバルなリテールデータ分析部門のシニアマネージャーとして、小売・ブランド企業のデータ活用と事業意思決定をリードしました。
-          </p>
-          <div class="tag-row" style="border-top: none; padding-top: 0;">
-            <span class="wire-tag">リテールインテリジェンス</span>
-            <span class="wire-tag">シニアマネージャー</span>
-            <span class="wire-tag">ブランド・小売データ活用</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-bento-row">
-        <div><span class="cell-index">03</span></div>
-        <div>
-          <span class="cell-en" style="display: block; margin-bottom: 8px;">Large-Scale Digital Platform</span>
-          <h3 class="cell-title" style="margin: 0;">国内最大級の<br />フィンテック・デジタルプラットフォーム</h3>
-        </div>
-        <div>
-          <p class="cell-desc">
-            数千万人規模の顧客基盤と膨大なトランザクションデータが動く事業会社にて、デジタルマーケティング実務からコミュニケーション分析チームのマネージャー、マーケティング戦略企画までを担当。大規模データを実際の施策改善と組織の意思決定へ落とし込む実務を経験しました。
-          </p>
-          <div class="tag-row" style="border-top: none; padding-top: 0;">
-            <span class="wire-tag">分析チームマネジメント</span>
-            <span class="wire-tag">マーケティング戦略企画</span>
-            <span class="wire-tag">大規模トランザクション分析</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-bento-row">
-        <div><span class="cell-index">04</span></div>
-        <div>
-          <span class="cell-en" style="display: block; margin-bottom: 8px;">Global Tech — Present</span>
-          <h3 class="cell-title" style="margin: 0;">世界最高峰の<br />グローバル・テクノロジー企業（現役）</h3>
-        </div>
-        <div>
-          <p class="cell-desc">
-            現在はグローバル・テクノロジー企業にて、効果計測（Measurement）およびインクリメンタリティ（純増効果検証）の実装・専門支援に従事（※社名非公開）。国内だけでなくアジア・欧州・オセアニアなど計6市場で培った国際標準の知見を、熊本・九州の企業様にも手の届くかたちで還元するため MINAMOTO を立ち上げました。
-          </p>
-          <div class="tag-row" style="border-top: none; padding-top: 0;">
-            <span class="wire-tag">Measurement Implementation</span>
-            <span class="wire-tag">インクリメンタリティ検証</span>
-            <span class="wire-tag">MMM・因果推論</span>
-            <span class="wire-tag">生成AI・自動化</span>
-          </div>
-        </div>
-      </article>
     </section>
 
-    <!-- Expertise & Working Principles -->
-    <section>
-      <div class="band-header">
-        <div>
-          <p class="band-kicker">// EXPERTISE &amp; PRINCIPLES</p>
-          <h2 class="band-title">専門技術と、ご支援にあたってのスタンス</h2>
+    <!-- Overlapping White 1px Black-Bordered Editorial Sheet -->
+    <div class="profile-sheet-wrap">
+      <article class="profile-sheet">
+        <h2 class="profile-h2">これまでの歩み</h2>
+        <ul class="career-minimal-list">
+          <li>
+            <span class="career-minimal-num">01</span>
+            <div>
+              <h3 class="career-minimal-title">世界最大級のマーケティングリサーチファーム</h3>
+              <p class="career-minimal-desc">アナリティクスコンサルタントから開始し、国内外でセールス／マーケティング効果検証マネージャーを歴任。</p>
+            </div>
+          </li>
+          <li>
+            <span class="career-minimal-num">02</span>
+            <div>
+              <h3 class="career-minimal-title">外資系デジタルエージェンシー・リテールデータ部門</h3>
+              <p class="career-minimal-desc">データアナリティクス実務および、リテールインテリジェンス部門のシニアマネージャーを経験。</p>
+            </div>
+          </li>
+          <li>
+            <span class="career-minimal-num">03</span>
+            <div>
+              <h3 class="career-minimal-title">国内最大級のフィンテック・デジタルプラットフォーム</h3>
+              <p class="career-minimal-desc">数千万人規模の顧客データが動く事業会社で、分析チームマネージャー・マーケティング戦略企画を担当。</p>
+            </div>
+          </li>
+          <li>
+            <span class="career-minimal-num">04</span>
+            <div>
+              <h3 class="career-minimal-title">世界最高峰のグローバル・テクノロジー企業（現役）</h3>
+              <p class="career-minimal-desc">効果計測・インクリメンタリティ実装に従事（※社名非公開）。国内外6市場の知見を九州へ還元するため MINAMOTO を始動。</p>
+            </div>
+          </li>
+        </ul>
+
+        <h2 class="profile-h2">主な専門領域</h2>
+        <p style="font-size: 0.96rem; line-height: 2; color: var(--ink-soft); margin: 0;">
+          MMM（マーケティング・ミックス・モデリング）／ 因果推論・インクリメンタリティ検証 ／ 小売・セールス分析・需要予測 ／ BigQuery等の軽量データ基盤・BI自動化 ／ 生成AI導入（RAG・業務自動化ワークフロー・社内研修）
+        </p>
+
+        <h2 class="profile-h2">スタンス・守秘義務</h2>
+        <p style="font-size: 0.96rem; line-height: 2; color: var(--ink-soft); margin: 0 0 44px;">
+          専門用語を並べず、現場が使いやすい仕組みを小さく早く形にします。現役社員として秘密保持契約（NDA）および利益相反の事前確認を徹底したうえでお引き受けします。
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <a href="index.html#contact" class="btn-sharp">
+            <span>Contact</span>
+            <span>&rarr;</span>
+          </a>
+          <a href="index.html" class="btn-sharp" style="border-color: #999; color: #555;">
+            <span>&larr; Home</span>
+            <span></span>
+          </a>
         </div>
-      </div>
-
-      <div class="bento-3">
-        <article class="bento-cell">
-          <div class="cell-top">
-            <span class="cell-index">01</span>
-            <span class="cell-en">Data Science</span>
-          </div>
-          <h3 class="cell-title">効果検証・統計モデリング・リテール分析</h3>
-          <p class="cell-desc">
-            施策の純増効果を測るインクリメンタリティ分析やMMM、セールス・小売データを用いた需要予測・価格弾力性・LTV分析まで対応。
-          </p>
-          <div class="tag-row">
-            <span class="wire-tag">MMM</span>
-            <span class="wire-tag">Incrementality</span>
-            <span class="wire-tag">Causal Inference</span>
-            <span class="wire-tag">Sales &amp; Retail</span>
-          </div>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <span class="cell-index">02</span>
-            <span class="cell-en">Engineering &amp; AI</span>
-          </div>
-          <h3 class="cell-title">データ基盤・BI・AIワークフロー実装</h3>
-          <p class="cell-desc">
-            BigQuery等の軽量データ基盤、自動ダッシュボード、生成AIを活用した社内検索（RAG）・業務自動化ワークフローまで一貫実装。
-          </p>
-          <div class="tag-row">
-            <span class="wire-tag">Python / SQL</span>
-            <span class="wire-tag">BigQuery</span>
-            <span class="wire-tag">Enterprise RAG</span>
-            <span class="wire-tag">AI Agents</span>
-          </div>
-        </article>
-
-        <article class="bento-cell">
-          <div class="cell-top">
-            <span class="cell-index">03</span>
-            <span class="cell-en">Working Style</span>
-          </div>
-          <h3 class="cell-title">事業の言葉で話し、小さく早く確かめる</h3>
-          <p class="cell-desc">
-            専門用語を並べず現場が使える形を優先。現役社員としてNDA締結と利益相反の事前確認を厳格に行い、誠実にお引き受けできる範囲でご支援します。
-          </p>
-          <div class="tag-row">
-            <span class="wire-tag">Small Start</span>
-            <span class="wire-tag">NDA Ready</span>
-            <span class="wire-tag">Conflict Check</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="note-bar">
-        <span>ご商談・秘密保持契約の際には正式な経歴詳細もお伝えしております。まずはお気軽にご連絡ください。</span>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="index.html#contact" class="btn-solid-white">お問い合わせフォームへ &rarr;</a>
-          <a href="index.html" class="btn-wire">トップへ戻る</a>
-        </div>
-      </div>
-    </section>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <span>MINAMOTO — DATA &amp; AI ADVISORY | KUMAMOTO · KYUSHU</span>
-    <div class="footer-links">
-      <a href="index.html">HOME</a>
-      <a href="index.html#capabilities">CAPABILITIES</a>
-      <a href="profile.html">PROFILE</a>
-      <a href="index.html#contact">CONTACT</a>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-wordmark">MINAMOTO</div>
+        <div class="footer-sub">DATA &amp; AI ADVISORY / KUMAMOTO</div>
+      </div>
+
+      <ul class="footer-nav">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="index.html#services">SERVICES</a></li>
+        <li><a href="index.html#cases">CASES</a></li>
+        <li><a href="profile.html">PROFILE</a></li>
+        <li><a href="index.html#contact">CONTACT</a></li>
+      </ul>
+
+      <p class="footer-copy">Copyright &copy; 2026 MINAMOTO</p>
     </div>
-    <span>&copy; 2026 MINAMOTO</span>
   </footer>
 
   <script src="main.js"></script>
