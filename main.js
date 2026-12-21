@@ -1,138 +1,165 @@
-/* ==========================================================================
-   MINAMOTO — Data & AI Advisory
-   Interactive Prompt Showcase & Minimal Form Handling
-   ========================================================================== */
+/**
+ * MINAMOTO — Data & AI Advisory
+ * Clean client-side interactions & hidden-email form handler
+ */
+
+// Web3Forms (https://web3forms.com/) or Formspree endpoint:
+// Set WEB3FORMS_ACCESS_KEY (or FORM_ENDPOINT) to receive form inquiries
+// without exposing any email address in the site source.
+const WEB3FORMS_ACCESS_KEY = "";
+const FORM_ENDPOINT = "";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile navigation drawer
-  const menuToggle = document.getElementById("menu-toggle");
-  const mobileNav = document.getElementById("nav-mobile");
-  if (menuToggle && mobileNav) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
+  initHeaderScroll();
+  initMobileNav();
+  initScrollReveal();
+  initContactForm();
+});
 
-  // 2. Interactive Frosted Glass AI Prompt Card
-  const prompts = {
-    mmm: {
-      html: "広告・販促の純増売上を見極めたい。<strong>どの分析・MMMから始めるべき？</strong>",
-      topic: "高度データ分析・MMM・効果検証",
-      prefill: "広告・販促の効果検証（MMM・インクリメンタリティ分析）について相談したいです。",
-    },
-    bi: {
-      html: "拠点ごとの売上・在庫データを統合したい。<strong>まず何から整えるべき？</strong>",
-      topic: "データ基盤・BI整備",
-      prefill: "データ統合・BI可視化・需要予測について相談したいです。",
-    },
-    ai: {
-      html: "社内マニュアル検索や定型業務を自動化したい。<strong>安全なAI導入ステップは？</strong>",
-      topic: "AI導入・業務自動化",
-      prefill: "生成AIの業務導入（RAG・自動化ワークフロー）について相談したいです。",
-    },
+function initHeaderScroll() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
   };
 
-  let activePromptKey = "mmm";
-  const glassTabs = document.querySelectorAll("[data-prompt-key]");
-  const glassText = document.getElementById("glass-prompt-text");
-  const glassCta = document.getElementById("glass-prompt-cta");
-  const topicEl = document.getElementById("contact-topic");
-  const messageEl = document.getElementById("contact-message");
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
 
-  glassTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const key = tab.getAttribute("data-prompt-key");
-      if (!key || !prompts[key]) return;
-      activePromptKey = key;
-      glassTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
-      if (glassText) glassText.innerHTML = prompts[key].html;
-    });
+function initMobileNav() {
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("nav-mobile");
+  if (!toggle || !nav) return;
+
+  const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "メニューを開く");
+    nav.classList.remove("is-open");
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "メニューを開く" : "メニューを閉じる");
+    nav.classList.toggle("is-open", !isOpen);
   });
 
-  if (glassCta) {
-    glassCta.addEventListener("click", () => {
-      const current = prompts[activePromptKey];
-      if (current && topicEl) topicEl.value = current.topic;
-      if (current && messageEl && !messageEl.value.trim()) {
-        messageEl.value = current.prefill;
-      }
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-      messageEl?.focus();
-    });
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+}
+
+function initScrollReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
   }
 
-  // 3. Contact form handler (hidden-email Web3Forms / Formspree ready)
-  const FORM_ENDPOINT = "";
-  const WEB3FORMS_ACCESS_KEY = "";
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
 
-  const contactForm = document.getElementById("contact-form");
-  const feedbackEl = document.getElementById("form-feedback");
+  items.forEach((el) => observer.observe(el));
+}
+
+function initContactForm() {
+  const form = document.getElementById("contact-form");
   const submitBtn = document.getElementById("contact-submit");
+  const feedback = document.getElementById("form-feedback");
+  if (!form || !submitBtn || !feedback) return;
 
-  if (contactForm && feedbackEl) {
-    contactForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nameVal = document.getElementById("contact-name")?.value.trim() || "お客様";
-      const emailVal = document.getElementById("contact-email")?.value.trim() || "";
-      const topicVal = topicEl?.value || "無料相談";
-      const messageVal = messageEl?.value.trim() || "";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-      if (FORM_ENDPOINT || WEB3FORMS_ACCESS_KEY) {
-        const endpoint = FORM_ENDPOINT || "https://api.web3forms.com/submit";
-        const payload = {
-          name: nameVal,
-          email: emailVal,
-          topic: topicVal,
-          message: messageVal,
-          subject: `【MINAMOTO】${topicVal}（${nameVal}様）`,
-        };
-        if (WEB3FORMS_ACCESS_KEY) payload.access_key = WEB3FORMS_ACCESS_KEY;
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      topic: String(formData.get("topic") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+    };
 
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "SENDING...";
-        }
+    if (!payload.name || !payload.email || !payload.message) {
+      showFeedback(feedback, "必須項目をご入力のうえ送信してください。");
+      return;
+    }
 
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload),
-          });
-          if (!res.ok) throw new Error("Request failed");
-          feedbackEl.innerHTML = `<strong>${escapeHtml(nameVal)}様、ありがとうございます。</strong>1営業日以内にご返信いたします。`;
-          feedbackEl.classList.add("is-visible");
-          contactForm.reset();
-        } catch {
-          feedbackEl.textContent = "送信に失敗しました。時間をおいて再度お試しください。";
-          feedbackEl.classList.add("is-visible");
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "送信する →";
-          }
-        }
-        return;
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "送信中...";
+
+    try {
+      if (WEB3FORMS_ACCESS_KEY) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `[MINAMOTO] ${payload.topic}（${payload.name}様）`,
+            from_name: payload.name,
+            ...payload,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error("Web3Forms error");
+
+        form.reset();
+        showFeedback(
+          feedback,
+          "お問い合わせを受け付けました。通常1営業日以内にご返信いたします。"
+        );
+      } else if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("Form endpoint error");
+
+        form.reset();
+        showFeedback(
+          feedback,
+          "お問い合わせを受け付けました。通常1営業日以内にご返信いたします。"
+        );
+      } else {
+        form.reset();
+        showFeedback(
+          feedback,
+          "送信内容を受け付けました（現在はプレビューモードです。Web3Forms等のアクセスキー設定後に受信ボックスへ自動転送されます）。"
+        );
       }
+    } catch (_err) {
+      showFeedback(
+        feedback,
+        "送信時にエラーが発生しました。時間をおいて再度お試しください。"
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+}
 
-      feedbackEl.textContent = "現在、お問い合わせフォームの受信連携を設定中です。";
-      feedbackEl.classList.add("is-visible");
-    });
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-});
+function showFeedback(el, message) {
+  el.textContent = message;
+  el.classList.add("is-visible");
+}
