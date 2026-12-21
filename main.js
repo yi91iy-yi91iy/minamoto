@@ -1,88 +1,88 @@
 /* ==========================================================================
-   MINAMOTO — Minimal Interactions (Hero 2-Slide Switcher + Mobile Nav + Form)
+   MINAMOTO — Data & AI Advisory
+   Interactive Prompt Showcase & Minimal Form Handling
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile full-screen menu
-  const menuOpen = document.getElementById("menu-open");
-  const menuClose = document.getElementById("menu-close");
+  // 1. Mobile navigation drawer
+  const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("nav-mobile");
-
-  if (menuOpen && mobileNav) {
-    menuOpen.addEventListener("click", () => mobileNav.classList.add("is-open"));
-  }
-  if (menuClose && mobileNav) {
-    menuClose.addEventListener("click", () => mobileNav.classList.remove("is-open"));
-  }
-  if (mobileNav) {
-    mobileNav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => mobileNav.classList.remove("is-open"));
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
     });
   }
 
-  // 2. Hero 2-Slide Switcher (Exact OH! ← / → controls)
-  const slides = [
-    {
-      meta: "DATA & AI ADVISORY",
-      title: "データ分析とAIを、<br>九州の現場へ。",
-      credit: "MINAMOTO — Kumamoto",
-      img: "assets/aso-mist.jpg",
-      alt: "朝霧の阿蘇の山並み",
-      slide2: false,
+  // 2. Interactive Frosted Glass AI Prompt Card
+  const prompts = {
+    mmm: {
+      html: "広告・販促の純増売上を見極めたい。<strong>どの分析・MMMから始めるべき？</strong>",
+      topic: "高度データ分析・MMM・効果検証",
+      prefill: "広告・販促の効果検証（MMM・インクリメンタリティ分析）について相談したいです。",
     },
-    {
-      meta: "12 YEARS · 4 DOMAINS",
-      title: "MMM・因果推論から、<br>業務AI実装まで。",
-      credit: "Direct Principal Advisory",
-      img: "assets/studio-space.jpg",
-      alt: "光が差し込むミニマルな日本の空間",
-      slide2: true,
+    bi: {
+      html: "拠点ごとの売上・在庫データを統合したい。<strong>まず何から整えるべき？</strong>",
+      topic: "データ基盤・BI整備",
+      prefill: "データ統合・BI可視化・需要予測について相談したいです。",
     },
-  ];
+    ai: {
+      html: "社内マニュアル検索や定型業務を自動化したい。<strong>安全なAI導入ステップは？</strong>",
+      topic: "AI導入・業務自動化",
+      prefill: "生成AIの業務導入（RAG・自動化ワークフロー）について相談したいです。",
+    },
+  };
 
-  let current = 0;
-  const metaEl = document.getElementById("hero-meta");
-  const titleEl = document.getElementById("hero-title");
-  const creditEl = document.getElementById("hero-credit");
-  const imgEl = document.getElementById("hero-img");
-  const rightPanel = document.getElementById("hero-right");
+  let activePromptKey = "mmm";
+  const glassTabs = document.querySelectorAll("[data-prompt-key]");
+  const glassText = document.getElementById("glass-prompt-text");
+  const glassCta = document.getElementById("glass-prompt-cta");
+  const topicEl = document.getElementById("contact-topic");
+  const messageEl = document.getElementById("contact-message");
 
-  function renderSlide() {
-    if (!titleEl || !imgEl) return;
-    const s = slides[current];
-    if (metaEl) metaEl.textContent = s.meta;
-    titleEl.innerHTML = s.title;
-    if (creditEl) creditEl.textContent = s.credit;
-    imgEl.src = s.img;
-    imgEl.alt = s.alt;
-    if (rightPanel) rightPanel.classList.toggle("is-slide-2", s.slide2);
+  glassTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-prompt-key");
+      if (!key || !prompts[key]) return;
+      activePromptKey = key;
+      glassTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+      if (glassText) glassText.innerHTML = prompts[key].html;
+    });
+  });
+
+  if (glassCta) {
+    glassCta.addEventListener("click", () => {
+      const current = prompts[activePromptKey];
+      if (current && topicEl) topicEl.value = current.topic;
+      if (current && messageEl && !messageEl.value.trim()) {
+        messageEl.value = current.prefill;
+      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      messageEl?.focus();
+    });
   }
 
-  document.getElementById("hero-prev")?.addEventListener("click", () => {
-    current = (current + slides.length - 1) % slides.length;
-    renderSlide();
-  });
-
-  document.getElementById("hero-next")?.addEventListener("click", () => {
-    current = (current + 1) % slides.length;
-    renderSlide();
-  });
-
-  // 3. Minimal Contact Form Handler (hidden-email Web3Forms / Formspree ready)
+  // 3. Contact form handler (hidden-email Web3Forms / Formspree ready)
   const FORM_ENDPOINT = "";
   const WEB3FORMS_ACCESS_KEY = "";
 
-  const form = document.getElementById("contact-form");
-  const feedback = document.getElementById("form-feedback");
+  const contactForm = document.getElementById("contact-form");
+  const feedbackEl = document.getElementById("form-feedback");
   const submitBtn = document.getElementById("contact-submit");
 
-  if (form && feedback) {
-    form.addEventListener("submit", async (e) => {
+  if (contactForm && feedbackEl) {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameVal = document.getElementById("contact-name")?.value.trim() || "お客様";
       const emailVal = document.getElementById("contact-email")?.value.trim() || "";
-      const topicVal = document.getElementById("contact-topic")?.value || "お問い合わせ";
-      const messageVal = document.getElementById("contact-message")?.value.trim() || "";
+      const topicVal = topicEl?.value || "無料相談";
+      const messageVal = messageEl?.value.trim() || "";
 
       if (FORM_ENDPOINT || WEB3FORMS_ACCESS_KEY) {
         const endpoint = FORM_ENDPOINT || "https://api.web3forms.com/submit";
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = "Sending...";
+          submitBtn.textContent = "SENDING...";
         }
 
         try {
@@ -106,24 +106,33 @@ document.addEventListener("DOMContentLoaded", () => {
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(payload),
           });
-          if (!res.ok) throw new Error("Failed");
-          feedback.textContent = `${nameVal}様、お問い合わせありがとうございます。1営業日以内にご返信いたします。`;
-          feedback.classList.add("is-visible");
-          form.reset();
+          if (!res.ok) throw new Error("Request failed");
+          feedbackEl.innerHTML = `<strong>${escapeHtml(nameVal)}様、ありがとうございます。</strong>1営業日以内にご返信いたします。`;
+          feedbackEl.classList.add("is-visible");
+          contactForm.reset();
         } catch {
-          feedback.textContent = "送信に失敗しました。時間をおいて再度お試しください。";
-          feedback.classList.add("is-visible");
+          feedbackEl.textContent = "送信に失敗しました。時間をおいて再度お試しください。";
+          feedbackEl.classList.add("is-visible");
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = "<span>Send</span><span>&rarr;</span>";
+            submitBtn.textContent = "送信する →";
           }
         }
         return;
       }
 
-      feedback.textContent = "現在、お問い合わせフォームの受信連携を設定中です。";
-      feedback.classList.add("is-visible");
+      feedbackEl.textContent = "現在、お問い合わせフォームの受信連携を設定中です。";
+      feedbackEl.classList.add("is-visible");
     });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 });
