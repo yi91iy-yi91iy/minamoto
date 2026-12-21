@@ -53,12 +53,9 @@ function initMobileNav() {
 
 function initScrollReveal() {
   const items = document.querySelectorAll(".reveal");
-  if (!items.length) return;
+  if (!items.length || !("IntersectionObserver" in window)) return;
 
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
-    return;
-  }
+  document.documentElement.classList.add("js-reveal");
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -69,7 +66,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.05, rootMargin: "0px 0px -16px 0px" }
   );
 
   items.forEach((el) => observer.observe(el));
